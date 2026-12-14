@@ -2,62 +2,32 @@ name: Build MOILELE
 
 on:
   push:
-    branches: [ "main", "master" ]
-  pull_request:
-    branches: [ "main", "master" ]
+    branches: [ main, master ]
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: 21
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.2.1'
 
       - name: Build addon
-        run: gradle --no-daemon clean build
+        run: gradle build --no-daemon --stacktrace
 
-      - name: Upload built JAR
+      - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
-          name: MOILELE-${{ github.run_number }}
-          path: build/libs/*.jar
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Create GitHub Release
-        if: github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          tag="build-${GITHUB_RUN_NUMBER}"
-          mapfile -t jar_files < <(find build/libs -maxdepth 1 -type f -name 'moilele-*.jar' ! -name '*sources*.jar')
-
-          if [ ${#jar_files[@]} -eq 0 ]; then
-            echo "No MOILELE JAR found in build/libs"
-            exit 1
-          fi
-
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$tag" "${jar_files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
-          else
-            gh release create "$tag" "${jar_files[@]}" \
-              --repo "$GITHUB_REPOSITORY" \
-              --target "$GITHUB_SHA" \
-              --title "MOILELE Build ${GITHUB_RUN_NUMBER}" \
-              --generate-notes
-          fi
+          name: MOILELE-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
