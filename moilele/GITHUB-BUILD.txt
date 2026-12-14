@@ -1,0 +1,13 @@
+MOILELE - BUILD TREN GITHUB ACTIONS
+
+1. Tao repository moi tren GitHub.
+2. Upload TOAN BO noi dung thu muc moilele vao repository (khong upload ca thu muc boc ngoai).
+3. Dam bao file .github/workflows/build.yml nam o thu muc goc repository.
+4. Commit len nhanh main hoac master.
+5. Mo tab Actions -> workflow "Build MOILELE".
+6. Cho job Build addon chay xong. Neu xanh, mo Artifacts va tai MOILELE-<run number>.
+7. Giai nen artifact; chon file moilele-1.0.0.jar (khong chon *-sources.jar neu co) va bo vao .minecraft/mods cung Meteor Client va Fabric API neu mod yeu cau.
+
+Neu Actions do, mo job Build addon va gui toan bo log loi de sua tiep.
+Workflow nay se tu dong build moi khi push/commit, hoac co the bam Run workflow.
+Luu y: workflow chi tu dong build; chua tu dong dang/push ma nguon len GitHub thay nguoi dung.

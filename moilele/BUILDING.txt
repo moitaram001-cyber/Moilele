@@ -1,0 +1,22 @@
+MOILELE - BUILD NOTES
+
+Project type: Meteor Client addon (Fabric)
+Target: Minecraft Java 1.21.11, Java 21
+
+Build on Windows:
+1. Install JDK 21.
+2. Install Gradle 8.14+ (or open this folder in IntelliJ IDEA and let Gradle sync).
+3. Open a terminal in this folder.
+4. Run: gradle build
+5. Output: build/libs/moilele-1.0.0.jar
+
+Build on macOS/Linux:
+Run: gradle build
+
+Install the resulting JAR into the same .minecraft/mods folder as Fabric Loader and Meteor Client for Minecraft 1.21.11.
+
+IMPORTANT STATUS:
+- This archive now contains reconstructed Gradle project configuration.
+- It has NOT been compiled in this environment: Gradle is not installed and outbound network access is unavailable here.
+- The Meteor snapshot coordinate and any source/API compatibility issues must be confirmed by the first Gradle build. If it fails, send the complete build output so the exact errors can be corrected.
+- A JAR has deliberately NOT been fabricated from source files.
